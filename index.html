@@ -1,0 +1,640 @@
+<!-- 
+  ========================================
+  🐼 PANDAENGLISH - САЙТ-ВИТРИНА ТОВАРОВ
+  ========================================
+  
+  📝 ИНСТРУКЦИЯ ПО РЕДАКТИРОВАНИЮ:
+  
+  1. Чтобы изменить название сайта - найдите <h1 class="site-title"> и поменяйте текст
+  2. Чтобы добавить новый товар - скопируйте блок <div class="product-card"> и измените данные
+  3. Чтобы изменить цвета - отредактируйте CSS-переменные в :root
+  4. Чтобы изменить ссылки на покупку - поменяйте href в кнопках "Купить"
+  5. Картинки товаров можно заменить, поменяв src в тегах <img>
+  
+  💡 СОВЕТ: Сохраните этот файл как index.html и откройте в браузере
+-->
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PandaEnglish | МАТЕРИАЛЫ ПО АНГЛИЙСКОМУ</title>
+    
+    <!-- 
+      ========================================
+      🎨 СТИЛИ САЙТА (CSS)
+      ========================================
+    -->
+    <style>
+        /* === ЦВЕТОВЫЕ ПЕРЕМЕННЫЕ - МЕНЯЙТЕ ЗДЕСЬ ОСНОВНЫЕ ЦВЕТА === */
+        :root {
+            --bright-green: #00e676;    /* Ярко-зелёный - основной акцент */
+            --bright-green-hover: #00c853; /* Тёмнее при наведении */
+            --purple: #9b59b6;          /* Фиолетовый - вторичный акцент */
+            --purple-dark: #7d3c98;     /* Тёмно-фиолетовый для контраста */
+            --white: #ffffff;           /* Белый фон */
+            --light-bg: #f8f9fa;        /* Светло-серый для фона секций */
+            --text-dark: #2c3e50;       /* Тёмный текст для читаемости */
+            --text-light: #7f8c8d;      /* Светлый текст для описаний */
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.15); /* Тень для карточек */
+            --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.25); /* Усиленная тень при наведении */
+        }
+
+        /* === БАЗОВЫЕ СТИЛИ СТРАНИЦЫ === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* === ШАПКА САЙТА === */
+        header {
+            background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .site-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .site-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* === ОСНОВНОЙ КОНТЕНТ === */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 2rem 0 1.5rem;
+            color: var(--purple-dark);
+            font-size: 1.8rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--bright-green);
+            border-radius: 2px;
+        }
+
+        /* === СЕТКА ТОВАРОВ (КАРТОЧКИ) === */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        /* === КАРТОЧКА ТОВАРА === */
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Изображение товара */
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 4px solid var(--bright-green);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.03);
+        }
+
+        /* Контент карточки */
+        .product-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--purple-dark);
+        }
+
+        .product-description {
+            color: var(--text-light);
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--bright-green);
+            margin: 0.5rem 0 1rem;
+        }
+
+        /* Кнопка "Купить" в карточке */
+        .btn-buy {
+            background: linear-gradient(135deg, var(--bright-green), var(--bright-green-hover));
+            color: var(--text-dark);
+            border: none;
+            padding: 0.9rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 230, 118, 0.4);
+            width: 100%;
+        }
+
+        .btn-buy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 230, 118, 0.6);
+            background: linear-gradient(135deg, var(--bright-green-hover), #00b347);
+        }
+
+        .btn-buy:active {
+            transform: translateY(1px);
+        }
+
+        /* === МОДАЛЬНОЕ ОКНО === */
+        .modal {
+            display: none; /* Скрыто по умолчанию */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 25px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        /* Кнопка закрытия модального окна */
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.2s;
+            z-index: 10;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            color: var(--purple);
+            background: rgba(155, 89, 182, 0.1);
+        }
+
+        /* Контент внутри модального окна */
+        .modal-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 25px 25px 0 0;
+        }
+
+        .modal-body {
+            padding: 1.8rem;
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            color: var(--purple-dark);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .modal-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            color: var(--text-dark);
+        }
+
+        .modal-description ul {
+            padding-left: 1.5rem;
+            margin: 0.8rem 0;
+        }
+
+        .modal-description li {
+            margin-bottom: 0.4rem;
+        }
+
+        .modal-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--bright-green);
+            text-align: center;
+            margin: 1rem 0 1.5rem;
+            padding: 0.8rem;
+            background: rgba(0, 230, 118, 0.1);
+            border-radius: 15px;
+        }
+
+        .modal-buy-btn {
+            background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(155, 89, 182, 0.4);
+        }
+
+        .modal-buy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 25px rgba(155, 89, 182, 0.6);
+            background: linear-gradient(135deg, var(--purple-dark), #6c3483);
+        }
+
+        /* === ПОДВАЛ САЙТА === */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            color: var(--text-light);
+            background: var(--white);
+            border-top: 3px solid var(--bright-green);
+        }
+
+        /* === АДАПТИВНОСТЬ === */
+        @media (max-width: 768px) {
+            .site-title {
+                font-size: 1.8rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 1rem;
+            }
+        }
+
+        /* === ЭФФЕКТЫ ДЛЯ ПРИВЛЕЧЕНИЯ ВНИМАНИЯ === */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(0, 230, 118, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(155,89,182,0.15), rgba(0,230,118,0.15));
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 
+      ========================================
+      🏷️ ШАПКА САЙТА
+      ========================================
+      💡 Чтобы изменить название - отредактируйте текст внутри <h1> и <p>
+    -->
+    <header>
+        <h1 class="site-title">🐼 PandaEnglish</h1>
+        <p class="site-subtitle">МАТЕРИАЛЫ ПО АНГЛИЙСКОМУ ЯЗЫКУ<br>Яркие • Эффективные • Для детей и взрослых</p>
+    </header>
+
+    <!-- 
+      ========================================
+      📦 ОСНОВНОЙ КОНТЕНТ - ТОВАРЫ
+      ========================================
+    -->
+    <main>
+        <h2 class="section-title">✨ Наши материалы</h2>
+        
+        <!-- СЕТКА ТОВАРОВ -->
+        <div class="products-grid">
+            
+            <!-- 
+              ========================================
+              🛍️ ТОВАР 1: Go getter 1 Flashcards
+              ========================================
+              💡 Чтобы изменить товар:
+              - Поменяйте src в <img> для новой картинки
+              - Отредактируйте текст в .product-title, .product-description, .product-price
+              - Измените ссылку в href кнопки "Купить"
+              - Для модального окна найдите modal-1 и обновите контент внутри
+            -->
+            <div class="product-card">
+                <!-- Картинка товара -->
+                <img src="https://i.postimg.cc/DwRwyv4f/Screenshot-2026-02-27-111315.png" 
+                     alt="Go getter 1 Flashcards" 
+                     class="product-image">
+                
+                <!-- Информация о товаре -->
+                <div class="product-content">
+                    <h3 class="product-title">Go getter 1 Flashcards</h3>
+                    <p class="product-description">
+                        Набор из 58 страниц флешкарточек ко всем темам Go Getter 1.
+                    </p>
+                    <div class="product-price">490 ₽</div>
+                    
+                    <!-- Кнопка открывает модальное окно -->
+                    <button class="btn-buy pulse" onclick="openModal('modal-1')">
+                        🛒 Купить
+                    </button>
+                </div>
+            </div>
+
+            <!-- 
+              ========================================
+              🛍️ ТОВАР 2: Ask It Right
+              ========================================
+              💡 Аналогично товару 1 - редактируйте контент по необходимости
+            -->
+            <div class="product-card">
+                <!-- Картинка товара -->
+                <img src="https://i.postimg.cc/j2BFnFHP/Screenshot-2026-02-27-112826.png" 
+                     alt="Ask It Right" 
+                     class="product-image">
+                
+                <!-- Информация о товаре -->
+                <div class="product-content">
+                    <h3 class="product-title">Ask It Right</h3>
+                    <p class="product-description">
+                        ❓ Учимся задавать вопросы по-английски! Весёлый набор для тренировки question words.
+                    </p>
+                    <div class="product-price">390 ₽</div>
+                    
+                    <!-- Кнопка открывает модальное окно -->
+                    <button class="btn-buy pulse" onclick="openModal('modal-2')">
+                        🛒 Купить
+                    </button>
+                </div>
+            </div>
+
+            <!-- 
+              💡 Чтобы ДОБАВИТЬ НОВЫЙ ТОВАР:
+              1. Скопируйте весь блок <div class="product-card">...</div>
+              2. Вставьте его перед закрывающим </div> класса products-grid
+              3. Замените данные на свои
+              4. Создайте новое модальное окно с уникальным id (modal-3, modal-4 и т.д.)
+            -->
+
+        </div> <!-- Конец .products-grid -->
+    </main>
+
+    <!-- 
+      ========================================
+      🔲 МОДАЛЬНЫЕ ОКНА (детали товара)
+      ========================================
+      💡 Каждое модальное окно имеет уникальный id: modal-1, modal-2...
+      Чтобы изменить контент товара в модальном окне - отредактируйте соответствующий блок
+    -->
+
+    <!-- === МОДАЛЬНОЕ ОКНО 1: Go getter 1 Flashcards === -->
+    <div id="modal-1" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('modal-1')">&times;</button>
+            <img src="https://i.postimg.cc/DwRwyv4f/Screenshot-02-27-111315.png" 
+                 alt="Go getter 1 Flashcards" 
+                 class="modal-image">
+            <div class="modal-body">
+                <h3 class="modal-title">Go getter 1 Flashcards</h3>
+                <div class="modal-description">
+                    <p>Набор из <span class="highlight">58 страниц</span> флешкарточек ко всем темам учебника Go Getter 1.</p>
+                    
+                    <p><strong>🧩 Удобная система:</strong></p>
+                    <ul>
+                        <li>Карточки распределены по юнитам и выделены цветом</li>
+                        <li>Есть 2 варианта каждой карточки:
+                            <ul>
+                                <li>🔹 <strong>с подписью</strong> — для чтения и повторения</li>
+                                <li>🔹 <strong>без подписи</strong> — для игр и активностей</li>
+                            </ul>
+                        </li>
+                        <li>Формат PDF — удобно печатать и ламинировать</li>
+                        <li>Подходит для уроков в классе и домашних занятий</li>
+                    </ul>
+                </div>
+                <div class="modal-price">490 ₽</div>
+                <!-- Ссылка на покупку в VK Market -->
+                <a href="https://vk.com/market/product/go-getter-1-flashcards-229966902-12380756" 
+                   class="modal-buy-btn" 
+                   target="_blank">
+                    🛒 Купить в VK Market
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- === МОДАЛЬНОЕ ОКНО 2: Ask It Right === -->
+    <div id="modal-2" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('modal-2')">&times;</button>
+            <img src="https://i.postimg.cc/j2BFnFHP/Screenshot-2026-02-27-112826.png" 
+                 alt="Ask It Right" 
+                 class="modal-image">
+            <div class="modal-body">
+                <h3 class="modal-title">Ask It Right</h3>
+                <div class="modal-description">
+                    <p>❓ <strong>Ask It Right</strong> — учимся задавать вопросы по-английски!<br>
+                    Весёлый и наглядный набор для тренировки question words: <span class="highlight">what, where, who, why, when, how</span></p>
+                    
+                    <p><strong>📦 В наборе 7 страниц:</strong></p>
+                    <ul>
+                        <li>📋 Таблица-помощник с вопросительными словами и подсказками</li>
+                        <li>🎯 Спиннер: крути и задавай вопрос с нужным словом</li>
+                        <li>🃏 2 листа с карточками и вариантами ответа</li>
+                        <li>⭕❌ Поле для игры в крестики-нолики с вопросами</li>
+                        <li>🎨 Задание Ask and Draw — задавай вопросы и рисуй ответы</li>
+                        <li>📎 Формат PDF — печатай и играй!</li>
+                    </ul>
+                    <p>Идеально для уроков, репетиторства и домашних занятий с детьми 8-12 лет.</p>
+                </div>
+                <div class="modal-price">390 ₽</div>
+                <!-- Ссылка на покупку в VK Market -->
+                <a href="https://vk.com/market/product/ask-it-right-229966902-12715850" 
+                   class="modal-buy-btn" 
+                   target="_blank">
+                    🛒 Купить в VK Market
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 
+      💡 Чтобы добавить модальное окно для нового товара:
+      1. Скопируйте весь блок <div id="modal-X" class="modal">...</div>
+      2. Замените id на уникальный (modal-3, modal-4...)
+      3. Обновите контент: картинку, название, описание, цену и ссылку
+      4. В карточке товара измените onclick="openModal('modal-X')" на ваш новый id
+    -->
+
+    <!-- 
+      ========================================
+      🦶 ПОДВАЛ САЙТА
+      ========================================
+    -->
+    <footer>
+        <p>🐼 PandaEnglish © 2026<br>
+        Материалы для эффективного изучения английского языка<br>
+        <small>Все права защищены. Товары доступны через VK Market.</small></p>
+    </footer>
+
+    <!-- 
+      ========================================
+      ⚙️ JAVASCRIPT - ФУНКЦИОНАЛ МОДАЛЬНЫХ ОКОН
+      ========================================
+    -->
+    <script>
+        /**
+         * Открыть модальное окно по его ID
+         * @param {string} modalId - ID модального окна (например, 'modal-1')
+         */
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'flex';
+                // Блокируем прокрутку фона
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        /**
+         * Закрыть модальное окно по его ID
+         * @param {string} modalId - ID модального окна
+         */
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'none';
+                // Возвращаем прокрутку
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        /**
+         * Закрыть модальное окно при клике вне его контента
+         */
+        window.onclick = function(event) {
+            // Проверяем, был ли клик по фону модального окна
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        /**
+         * Закрытие модального окна по клавише Esc
+         */
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const openModals = document.querySelectorAll('.modal[style*="display: flex"]');
+                openModals.forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // 💡 СОВЕТ: Если хотите добавить анимацию появления карточек при загрузке,
+        // можно добавить Intersection Observer или простой setTimeout
+    </script>
+
+</body>
+</html>
